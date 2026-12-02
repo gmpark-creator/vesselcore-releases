@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VesselCore 내려받기</title>
+<meta name="description" content="VesselCore — 컨테이너 양적하 계획, 선박 기술 자료, 관계기관 양식, 선박 위치를 한 프로그램에서. Windows용 설치 파일과 설치 방법.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --ink: #161a24; --muted: #5b6275; --line: #e3e6ef;
+    --accent: #3157d5; --accent-ink: #ffffff; --accent-soft: #eaf0ff; --warn-soft: #fff6e0; --warn-line: #f0d48a;
+    --key: #f1f3f8;
+    font-family: Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10131a; --card: #171b24; --ink: #e9ecf4; --muted: #a0a7b8; --line: #2a3040;
+      --accent: #6d8dff; --accent-ink: #0d1120; --accent-soft: #1d2640; --warn-soft: #2a2414; --warn-line: #5c4b1f;
+      --key: #232937;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  header img { width: 64px; height: 64px; border-radius: 14px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin: 16px 0; }
+  .download { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-ink);
+         text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 26px; border-radius: 12px; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .meta strong { color: var(--ink); font-weight: 600; }
+  h2 { font-size: 19px; margin: 0 0 12px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 18px 44px; }
+  ol.steps > li:last-child { padding-bottom: 0; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+         background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+  ol.steps p { margin: 0; }
+  .note { background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 15px; }
+  .note p { margin: 0 0 6px; } .note p:last-child { margin: 0; }
+  kbd { font-family: inherit; font-size: 14px; background: var(--key); border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+  ul.cats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 560px) { ul.cats { grid-template-columns: 1fr; } }
+  ul.cats li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  ul.cats b { display: block; } ul.cats span { color: var(--muted); font-size: 14px; }
+  dl { margin: 0; } dt { font-weight: 600; margin-top: 14px; } dt:first-child { margin-top: 0; } dd { margin: 2px 0 0; color: var(--muted); }
+  #notes { white-space: pre-wrap; margin: 0; color: var(--muted); }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="" width="64" height="64">
+    <div>
+      <h1>VesselCore</h1>
+      <p>컨테이너 양적하 계획 · 선박 기술 자료 · 관계기관 양식 · 선박 위치를 한 프로그램에서</p>
+    </div>
+  </header>
+
+  <section class="card download" aria-label="내려받기">
+    <a class="btn" id="download" href="https://github.com/gmpark-creator/vesselcore-releases/releases/latest/download/VesselCore-Setup.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Windows용 내려받기
+    </a>
+    <div class="meta">
+      <div id="version"><strong>최신 버전</strong></div>
+      <div>Windows 10 · 11 (64비트) · 관리자 권한 없이 설치</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>설치하는 방법</h2>
+    <ol class="steps">
+      <li>
+        <p>위 단추로 받은 <b>VesselCore-…-setup.exe</b>를 실행합니다.</p>
+        <div class="note">
+          <p>브라우저(Edge)가 “일반적으로 다운로드되지 않습니다”라고 하면 <kbd>…</kbd> → <kbd>유지</kbd> → <kbd>자세히 표시</kbd> → <kbd>그래도 유지</kbd>를 누르세요.</p>
+        </div>
+      </li>
+      <li>
+        <p>파란 <b>“Windows의 PC 보호”</b> 창이 뜨면 <kbd>추가 정보</kbd>를 누른 뒤 <kbd>실행</kbd>을 누릅니다.</p>
+        <div class="note">
+          <p>회사 인증서로 서명하지 않은 프로그램이라 처음 설치할 때 한 번 나오는 안내입니다. 이후 자동 업데이트 때는 나오지 않습니다.</p>
+        </div>
+      </li>
+      <li>
+        <p>설치 화면에서 설치 대상(“현재 사용자만”)과 설치 폴더는 그대로 두고 <kbd>설치</kbd>를 누릅니다. 끝나면 바탕화면의 <b>VesselCore</b>로 시작합니다.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>업데이트 — 따로 할 일이 없습니다</h2>
+    <p style="margin:0">VesselCore를 켜 두면 새 버전이 나왔는지 시작할 때와 한 시간마다 확인해서 알아서 내려받습니다. 내려받은 새 버전은 <b>프로그램을 닫을 때 설치</b>되어 다음에 켜면 새 버전으로 열립니다. 바로 바꾸고 싶으면 프로그램 안의 <kbd>업데이트</kbd> → <kbd>설치 후 다시 시작</kbd>을 누르세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>들어 있는 것</h2>
+    <ul class="cats">
+      <li><b>CSP</b><span>컨테이너 양적하 플래너</span></li>
+      <li><b>Port Formalities</b><span>관계기관 양식 작성</span></li>
+      <li><b>Ship Technical</b><span>선박 정보 · 구조 · PSC</span></li>
+      <li><b>AIS Ship Tracker</b><span>선박 위치 추적</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>자주 묻는 것</h2>
+    <dl>
+      <dt>작업한 자료는 어디에 저장되나요?</dt>
+      <dd>이 PC의 <b>문서\CSP 작업공간</b> 폴더에 저장됩니다. 다른 사람이나 다른 PC로 자동으로 보내지 않습니다.</dd>
+      <dt>지우려면?</dt>
+      <dd>Windows 설정 → 앱 → 설치된 앱 → VesselCore → 제거. 문서 폴더의 작업 자료는 지워지지 않습니다.</dd>
+      <dt>예전 버전이 필요하면?</dt>
+      <dd><a href="https://github.com/gmpark-creator/vesselcore-releases/releases">전체 버전 목록</a>에서 받을 수 있습니다.</dd>
+    </dl>
+  </section>
+
+  <section class="card" id="notes-card" hidden>
+    <h2 id="notes-title">이번 버전에서 바뀐 것</h2>
+    <p id="notes"></p>
+  </section>
+
+  <footer>VesselCore</footer>
+</main>
+<script>
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/gmpark-creator/vesselcore-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return;
+    const rel = await r.json();
+    const setup = (rel.assets || []).find(a => /^VesselCore-.+-setup\.exe$/.test(a.name) && a.state === 'uploaded');
+    if (setup) document.getElementById('download').href = setup.browser_download_url;
+    const version = String(rel.tag_name || '').replace(/^v/, '');
+    const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+    const size = setup ? Math.round(setup.size / 1048576) + ' MB' : '';
+    const line = document.getElementById('version');
+    line.replaceChildren();
+    const strong = document.createElement('strong');
+    strong.textContent = '최신 버전 ' + version;
+    line.append(strong, document.createTextNode([date, size].filter(Boolean).map(s => ' · ' + s).join('')));
+    if (rel.body && rel.body.trim()) {
+      document.getElementById('notes-title').textContent = version + '에서 바뀐 것';
+      document.getElementById('notes').textContent = rel.body.trim();
+      document.getElementById('notes-card').hidden = false;
+    }
+  } catch { /* 정보를 못 읽어도 내려받기 단추는 항상 최신 설치 파일로 이어진다 */ }
+})();
+</script>
+</body>
+</html>

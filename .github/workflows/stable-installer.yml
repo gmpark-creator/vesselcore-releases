@@ -1,0 +1,49 @@
+# 새 버전을 게시하면 그 설치 파일을 버전 번호 없는 이름(VesselCore-Setup.exe)으로 한 벌 더 붙인다.
+# 그래서 아래 주소 하나가 언제나 최신 설치 파일을 준다:
+#   https://github.com/gmpark-creator/vesselcore-releases/releases/latest/download/VesselCore-Setup.exe
+# 자동 업데이트(latest.yml → VesselCore-<버전>-setup.exe)는 이 파일을 쓰지 않는다.
+name: Stable installer link
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stable-installer
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Attach VesselCore-Setup.exe to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          name=""
+          for i in $(seq 1 30); do
+            tag=$(gh release view --repo "$REPO" --json tagName --jq .tagName)
+            name=$(gh release view "$tag" --repo "$REPO" --json assets \
+              --jq '[.assets[] | select(.state == "uploaded") | .name | select(test("^VesselCore-.+-setup\\.exe$"))][0] // ""')
+            yml=$(gh release view "$tag" --repo "$REPO" --json assets \
+              --jq '[.assets[] | select(.state == "uploaded") | .name | select(. == "latest.yml")][0] // ""')
+            if [ -n "$name" ] && [ -n "$yml" ]; then break; fi
+            echo "waiting for setup.exe and latest.yml on $tag ($i)"; sleep 20
+          done
+          [ -n "$name" ] || { echo "::error::no VesselCore-*-setup.exe on $tag"; exit 1; }
+          mkdir dl
+          gh release download "$tag" --repo "$REPO" --pattern "$name" --pattern latest.yml --dir dl
+          # 자동 업데이트가 받는 것과 같은 파일인지 latest.yml의 sha512로 확인
+          want=$(grep -m1 -E '^sha512:' dl/latest.yml | sed -E 's/^sha512:[[:space:]]*//')
+          have=$(openssl dgst -sha512 -binary "dl/$name" | base64 -w0)
+          [ "$want" = "$have" ] || { echo "::error::$name does not match latest.yml sha512"; exit 1; }
+          cp "dl/$name" VesselCore-Setup.exe
+          gh release upload "$tag" VesselCore-Setup.exe --repo "$REPO" --clobber
+          echo "attached VesselCore-Setup.exe = $name to $tag"
